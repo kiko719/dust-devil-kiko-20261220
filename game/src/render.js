@@ -201,6 +201,32 @@ function drawDevil(ctx, cam, d, f, t) {
     ctx.ellipse(ring.x, ring.y, colW * 1.02, colW * 0.24, 0, 0, 7);
     ctx.stroke(); ctx.setLineDash([]);
   }
+  // Tangential entry arc + SAMPLE BAND label on the nearest unsampled devil,
+  // so the cover shows the verb (enter sideways, ride the wall), not just weather.
+  if (!done && base.dist < 1600) {
+    ctx.strokeStyle = 'rgba(127,232,201,0.85)';
+    ctx.lineWidth = Math.max(2, Math.min(5, 3 * base.scale));
+    ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 46;
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const a = -2.4 + (i / 24) * 2.5;               // arc sweeping into the wall
+      const rr = d.radius * (1.85 - (i / 24) * 0.85);
+      const q = project(cam, d.x + Math.sin(a) * rr, 300 + Math.sin(i / 24 * 3) * 26,
+                        d.z + Math.cos(a) * rr);
+      if (!q) continue;
+      if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    if (ring) {
+      ctx.fillStyle = 'rgba(32,19,28,0.62)';
+      ctx.font = '800 ' + Math.max(11, Math.min(19, 20 * base.scale)) + 'px system-ui';
+      ctx.textAlign = 'center';
+      const tw = ctx.measureText('SAMPLE BAND').width;
+      ctx.fillRect(ring.x - tw / 2 - 7, ring.y - colW * 0.24 - 26, tw + 14, 24);
+      ctx.fillStyle = P.mint;
+      ctx.fillText('SAMPLE BAND', ring.x, ring.y - colW * 0.24 - 9);
+    }
+  }
   // Name plate + state.
   const top = project(cam, d.x, d.height + 46, d.z);
   if (top && base.dist < 5200) {
