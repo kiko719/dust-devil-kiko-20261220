@@ -1,8 +1,8 @@
 # Dust Devil Survey
 
-![make.fun](https://img.shields.io/badge/make.fun-best--flight--game--20261220--1200-orange)
-![fee](https://img.shields.io/badge/entry%20fee-%240-green)
-![runtime](https://img.shields.io/badge/runtime-static%20canvas%202D-blue)
+![make.fun](https://make.fun/badge/best-flight-game-20261220-1200.svg)
+![rank](https://make.fun/badge/best-flight-game-20261220-1200/kiko719/dust-devil-kiko-20261220/rank.svg)
+![reward](https://make.fun/badge/best-flight-game-20261220-1200/kiko719/dust-devil-kiko-20261220/reward.svg)
 
 Entry for [Make the best flight game](https://make.fun/c/best-flight-game-20261220-1200)
 on make.fun.
